@@ -17,6 +17,7 @@ class PhotographsController < ApplicationController
 
   def create
     @photograph = Photograph.new(_photograph_params)
+    @photograph.user = current_user
 
     if @photograph.save
       redirect_to @photograph, notice: "Photograph was successfully created."
