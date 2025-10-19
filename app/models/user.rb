@@ -2,5 +2,9 @@ class User < ApplicationRecord
   # Include default devise modules. Others available are:
   # :confirmable, :lockable, :timeoutable, :trackable and :omniauthable,
   # :registerable, :recoverable, :rememberable
-  devise :database_authenticatable, :validatable
+  # :validatable # カスタムコントローラーで管理するため、deviseのバリデーションは無効化
+  devise :database_authenticatable
+
+  validates :email, presence: { message: 'は必須項目です。' }
+  validates :password, presence: { message: 'は必須項目です。' }
 end

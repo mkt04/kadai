@@ -1,5 +1,6 @@
 Rails.application.routes.draw do
-  devise_for :users
+  root to: "photographs#index"
+  devise_for :users, controllers: { sessions: 'users/sessions' }
   resources :photographs
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
