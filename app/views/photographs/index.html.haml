@@ -1,0 +1,13 @@
+%p{style: "color: green"}= notice
+
+- content_for :title, "Photographs"
+
+%h1 Photographs
+
+%div{id: "photographs"}
+  - @photographs.each do |photograph|
+    = render photograph
+    %p
+      = link_to "Show this photograph", photograph
+
+= link_to "New photograph", new_photograph_path

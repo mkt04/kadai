@@ -1,0 +1,10 @@
+- content_for :title, "New photograph"
+
+%h1 New photograph
+
+= render "form", photograph: @photograph
+
+%br
+
+%div
+  = link_to "Back to photographs", photographs_path
