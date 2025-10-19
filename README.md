@@ -22,3 +22,12 @@ Things you may want to cover:
 * Deployment instructions
 
 * ...
+
+# 環境構築（覚書）
+
+git cloneでソースを持ってくる
+docker compose run web rails new . --force --database=mysql --skip-bundle --skip-test --skip-docker
+docker compose build
+
+docker compose run web rails db:create
+docker compose up -d
