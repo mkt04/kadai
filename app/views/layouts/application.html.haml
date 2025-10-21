@@ -20,7 +20,7 @@
       %div
         = link_to "ログアウト", destroy_user_session_path, data: { turbo_method: :delete }
     - flash.each do |type, message|
-      %div{class: message_type}= message
+      %p{style: "color: #{type == 'alert' ? 'red' : 'green'}"}= message
 
     %div
       = yield
