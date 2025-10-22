@@ -1,11 +1,9 @@
 = form_with(model: photograph) do |form|
   - if photograph.errors.any?
-    %div.text-alert
-      %h2= "#{pluralize(photograph.errors.count, "error")} prohibited this photograph from being saved:"
-
+    %div
       %ul
         - photograph.errors.each do |error|
-          %li= error.full_message
+          %li.text-alert= error.full_message
 
   %div
     = form.label :title, "タイトル", style: "display: block"
