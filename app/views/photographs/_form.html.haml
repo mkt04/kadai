@@ -5,13 +5,14 @@
         - photograph.errors.each do |error|
           %li.text-alert= error.full_message
 
-  %div
-    = form.label :title, "タイトル", style: "display: block"
+  .margin-top-m
+    = form.label :title, "タイトル"
     = form.text_field :title
 
-  %div
+  .margin-top-m
     = form.label :photograph, "写真添付"
     = form.file_field :photograph, direct_upload: true
 
-  %div
+  .margin-top-m
     = form.submit
+    = link_to "キャンセル", photographs_path, class: "margin-left-m"

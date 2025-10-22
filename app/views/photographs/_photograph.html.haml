@@ -1,6 +1,11 @@
-%div{id: dom_id(photograph)}
-  %p
+.photograph-list-item.margin-top-m{id: dom_id(photograph)}
+  %div
     %strong= photograph.title
   - if photograph.photograph.attached?
-    %p
+    .photograph-list-item-image.margin-top-m
       = image_tag photograph.photograph.variant(resize_to_limit: [300, 300])
+  - if session[:my_tweet_app_access_token].present?
+    .margin-top-m
+      = button_to 'ツイートする', my_tweet_app_path, 
+        form: { data: { turbo: false } }, 
+        params: { photograph_id: photograph.id }

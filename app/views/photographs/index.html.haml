@@ -2,19 +2,16 @@
 
 %h1 写真一覧
 
-= link_to "写真を新規にアップロード", new_photograph_path
+-# NOTE: Turboだと認可サーバーにfetchするためCORSに引っかかる。オフにしてbutton_toのpostで対応
+.margin-top-m
+  = button_to 'MyTweetAppと連携', '/auth/my_tweet_app',
+    method: :post,
+    data: { turbo: false },
+    class: "link-like-button"
 
-%div{id: "photographs"}
+.margin-top-m
+  = link_to "写真を新規にアップロード", new_photograph_path, class: "margin-top-m"
+
+.photograph-list.margin-top-m{id: "photographs"}
   - @photographs.each do |photograph|
     = render photograph
-    %p
-      - if session[:my_tweet_app_access_token].present?
-        = button_to 'ツイートする', my_tweet_app_path, 
-          form: { data: { turbo: false } }, 
-          params: { photograph_id: photograph.id }
-
--# NOTE: Turboだと認可サーバーにfetchするためCORSに引っかかる。オフにしてbutton_toのpostで対応
-= button_to 'MyTweetAppと連携', '/auth/my_tweet_app',
-  method: :post,
-  data: { turbo: false },
-  class: "link-like-button"
