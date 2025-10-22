@@ -12,7 +12,7 @@ class PhotographsController < ApplicationController
     @photograph.user = current_user
 
     if @photograph.save
-      redirect_to photographs_path, notice: "Photograph was successfully created."
+      redirect_to photographs_path, notice: "写真のアップロードに成功しました"
     else
       render :new, status: :unprocessable_entity
     end
