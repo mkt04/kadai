@@ -1,6 +1,6 @@
 = form_with(model: photograph) do |form|
   - if photograph.errors.any?
-    %div{style: "color: red"}
+    %div.text-alert
       %h2= "#{pluralize(photograph.errors.count, "error")} prohibited this photograph from being saved:"
 
       %ul

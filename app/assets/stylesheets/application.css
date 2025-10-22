@@ -13,3 +13,28 @@
  *= require_tree .
  *= require_self
  */
+
+/* utility */
+.text-alert {
+  color: red;
+}
+
+.text-notice {
+  color: green;
+}
+
+.margin-top-m {
+  margin-top: 1em;
+}
+
+/* component */
+.link-like-button {
+  background: none;
+  border: none;
+  color: blue;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0;
+  font: inherit;
+  display: inline;
+}

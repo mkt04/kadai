@@ -16,5 +16,6 @@
 = button_to 'MyTweetAppと連携', '/auth/my_tweet_app',
   method: :post,
   data: { turbo: false },
-  style: "background: none; border: none; color: blue; text-decoration: underline; cursor: pointer; padding: 0; font: inherit; display: inline;"
+  class: "link-like-button"
+
 = link_to "New photograph", new_photograph_path
