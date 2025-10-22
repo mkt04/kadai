@@ -1,4 +1,3 @@
-
 - content_for :title, "Photographs"
 
 %h1 Photographs
@@ -8,6 +7,10 @@
     = render photograph
     %p
       = link_to "Show this photograph", photograph
+      - if session[:my_tweet_app_access_token].present?
+        = button_to 'ツイートする', my_tweet_app_path, 
+          form: { data: { turbo: false } }, 
+          params: { photograph_id: photograph.id }
 
 -# NOTE: Turboだと認可サーバーにfetchするためCORSに引っかかる。オフにしてbutton_toのpostで対応
 = button_to 'MyTweetAppと連携', '/auth/my_tweet_app',
