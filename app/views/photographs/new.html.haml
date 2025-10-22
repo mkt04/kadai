@@ -1,10 +1,8 @@
-- content_for :title, "New photograph"
+- content_for :title, "写真アップロード"
 
-%h1 New photograph
+%h1 写真アップロード
 
 = render "form", photograph: @photograph
 
-%br
-
 %div
-  = link_to "Back to photographs", photographs_path
+  = link_to "キャンセル", photographs_path

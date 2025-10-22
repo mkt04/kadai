@@ -1,6 +1,8 @@
-- content_for :title, "Photographs"
+- content_for :title, "写真一覧"
 
-%h1 Photographs
+%h1 写真一覧
+
+= link_to "写真を新規にアップロード", new_photograph_path
 
 %div{id: "photographs"}
   - @photographs.each do |photograph|
@@ -16,5 +18,3 @@
   method: :post,
   data: { turbo: false },
   class: "link-like-button"
-
-= link_to "New photograph", new_photograph_path
