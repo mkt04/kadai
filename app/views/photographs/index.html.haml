@@ -9,4 +9,9 @@
     %p
       = link_to "Show this photograph", photograph
 
+-# NOTE: Turboだと認可サーバーにfetchするためCORSに引っかかる。オフにしてbutton_toのpostで対応
+= button_to 'MyTweetAppと連携', '/auth/my_tweet_app',
+  method: :post,
+  data: { turbo: false },
+  style: "background: none; border: none; color: blue; text-decoration: underline; cursor: pointer; padding: 0; font: inherit; display: inline;"
 = link_to "New photograph", new_photograph_path

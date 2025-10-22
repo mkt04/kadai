@@ -44,6 +44,10 @@ gem 'rails-i18n'
 gem "devise"
 gem 'devise-i18n'
 gem 'devise-i18n-views'
+gem 'omniauth'
+gem 'omniauth-oauth2'
+gem 'omniauth-rails_csrf_protection'
+gem 'faraday'
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
@@ -60,6 +64,8 @@ group :development, :test do
 
   gem 'rspec-rails'
   gem 'factory_bot_rails'
+
+  gem 'dotenv-rails'
 end
 
 group :development do
