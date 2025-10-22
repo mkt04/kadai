@@ -19,7 +19,8 @@ class PhotographsController < ApplicationController
   end
 
   private
-    def _photograph_params
-      params.require(:photograph).permit(:title, :photograph)
-    end
+
+  def _photograph_params
+    params.require(:photograph).permit(:title, :photograph)
+  end
 end
