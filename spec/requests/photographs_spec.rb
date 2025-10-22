@@ -33,25 +33,9 @@ RSpec.describe "/photographs", type: :request do
     end
   end
 
-  describe "GET /show" do
-    it "renders a successful response" do
-      photograph = Photograph.create! valid_attributes
-      get photograph_url(photograph)
-      expect(response).to be_successful
-    end
-  end
-
   describe "GET /new" do
     it "renders a successful response" do
       get new_photograph_url
-      expect(response).to be_successful
-    end
-  end
-
-  describe "GET /edit" do
-    it "renders a successful response" do
-      photograph = Photograph.create! valid_attributes
-      get edit_photograph_url(photograph)
       expect(response).to be_successful
     end
   end
@@ -81,51 +65,6 @@ RSpec.describe "/photographs", type: :request do
         post photographs_url, params: { photograph: invalid_attributes }
         expect(response).to have_http_status(:unprocessable_content)
       end
-    end
-  end
-
-  describe "PATCH /update" do
-    context "with valid parameters" do
-      let(:new_attributes) {
-        skip("Add a hash of attributes valid for your model")
-      }
-
-      it "updates the requested photograph" do
-        photograph = Photograph.create! valid_attributes
-        patch photograph_url(photograph), params: { photograph: new_attributes }
-        photograph.reload
-        skip("Add assertions for updated state")
-      end
-
-      it "redirects to the photograph" do
-        photograph = Photograph.create! valid_attributes
-        patch photograph_url(photograph), params: { photograph: new_attributes }
-        photograph.reload
-        expect(response).to redirect_to(photograph_url(photograph))
-      end
-    end
-
-    context "with invalid parameters" do
-      it "renders a response with 422 status (i.e. to display the 'edit' template)" do
-        photograph = Photograph.create! valid_attributes
-        patch photograph_url(photograph), params: { photograph: invalid_attributes }
-        expect(response).to have_http_status(:unprocessable_content)
-      end
-    end
-  end
-
-  describe "DELETE /destroy" do
-    it "destroys the requested photograph" do
-      photograph = Photograph.create! valid_attributes
-      expect {
-        delete photograph_url(photograph)
-      }.to change(Photograph, :count).by(-1)
-    end
-
-    it "redirects to the photographs list" do
-      photograph = Photograph.create! valid_attributes
-      delete photograph_url(photograph)
-      expect(response).to redirect_to(photographs_url)
     end
   end
 end

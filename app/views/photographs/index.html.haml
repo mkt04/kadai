@@ -6,7 +6,6 @@
   - @photographs.each do |photograph|
     = render photograph
     %p
-      = link_to "Show this photograph", photograph
       - if session[:my_tweet_app_access_token].present?
         = button_to 'ツイートする', my_tweet_app_path, 
           form: { data: { turbo: false } }, 

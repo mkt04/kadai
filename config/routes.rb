@@ -1,7 +1,7 @@
 Rails.application.routes.draw do
   root to: "photographs#index"
   devise_for :users, controllers: { sessions: 'users/sessions' }
-  resources :photographs
+  resources :photographs, only: %i[ index new create ]
   resource :my_tweet_app, only: [:create]
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
