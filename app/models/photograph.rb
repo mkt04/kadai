@@ -8,7 +8,6 @@ class Photograph < ApplicationRecord
   private
 
   def _photograph_presence
-    # カスタムメッセージを設定
-    errors.add(:photograph, 'を添付してください') if photograph.blank?
+    errors.add(:photograph, I18n.t('errors.messages.attach', attribute: I18n.t('activerecord.attributes.photograph.photograph'))) if photograph.blank?
   end
 end
