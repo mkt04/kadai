@@ -64,6 +64,7 @@ group :development, :test do
 
   gem 'rspec-rails'
   gem 'factory_bot_rails'
+  gem 'faker'
 
   gem 'dotenv-rails'
 end
@@ -71,5 +72,11 @@ end
 group :development do
   # Use console on exceptions pages [https://github.com/rails/web-console]
   gem "web-console"
+end
+
+group :test do
+  gem 'shoulda-matchers', '~> 5.0'
+  gem 'capybara'
+  gem 'selenium-webdriver'
 end
 
