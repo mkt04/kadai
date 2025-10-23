@@ -33,7 +33,15 @@ ja:
       user: "ユーザー"
       photograph: "写真"
     attributes:
+      user:
+        email: "メールアドレス"
+        password: "パスワード"
       photograph:
         title: "タイトル"
         photograph: "写真ファイル"
-        
+  errors:
+    messages:
+      blank: "%{attribute}を入力してください。"
+      attach: "%{attribute}を添付してください。"
+      too_long: "%{attribute}は%{count}文字以内で入力してください。"
+
