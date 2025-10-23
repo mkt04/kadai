@@ -1,13 +1,18 @@
 class Users::SessionsController < Devise::SessionsController
   def new
-    @user = User.new
     super
   end
 
   def create
-    # modelのバリデーションを利用して、空欄チェックを行う
-    @user = User.new(email: params[:user][:email], password: params[:user][:password])
-    if @user.invalid?
+    @login_errors = []
+    if params[:user][:email].blank?
+      @login_errors.push(I18n.t('errors.messages.blank', attribute: I18n.t('activerecord.attributes.user.email')))
+    end
+    if params[:user][:password].blank?
+      @login_errors.push(I18n.t('errors.messages.blank', attribute: I18n.t('activerecord.attributes.user.password')))
+    end
+
+    if @login_errors.present?
       render :new, status: :unprocessable_entity, layout: 'application'
       return
     end
@@ -15,8 +20,7 @@ class Users::SessionsController < Devise::SessionsController
     # deviseの認証を実行
     resource = warden.authenticate(auth_options)
     if resource.nil?
-      # エラーはバリデーションエラーに格納
-      @user.errors.add(:base, I18n.t('devise.failure.invalid', authentication_keys: 'メールアドレス'))
+      @login_errors.push(I18n.t('devise.failure.invalid', authentication_keys: I18n.t('activerecord.attributes.user.email')))
 
       render :new, status: :unprocessable_entity, layout: 'application'
       return

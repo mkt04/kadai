@@ -5,6 +5,6 @@ class User < ApplicationRecord
   # :validatable # カスタムコントローラーで管理するため、deviseのバリデーションは無効化
   devise :database_authenticatable
 
-  validates :email, presence: { message: 'は必須項目です。' }
+  validates :email, presence: { message: 'は必須項目です。' }, uniqueness: true
   validates :password, presence: { message: 'は必須項目です。' }
 end

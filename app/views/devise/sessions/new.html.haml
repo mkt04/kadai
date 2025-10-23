@@ -1,16 +1,16 @@
 %h2 ログイン
 
-- if @user.errors.any?
+- if @login_errors.present?
   %ul
-    - @user.errors.full_messages.each do |message|
+    - @login_errors.each do |message|
       %li.text-alert= message
 
-= form_with(model: @user, url: user_session_path , method: "post", local: false, data: { turbo: true }) do |f|
+= form_with(scope: :user, url: user_session_path, method: :post, local: false, data: { turbo: true }) do |f|
   %div.margin-top-m
-    = f.label :email
+    = f.label :email, 'メールアドレス'
     = f.email_field :email, autofocus: true, autocomplete: "email"
   %div
-    = f.label :password
+    = f.label :password, 'パスワード'
     = f.password_field :password, autocomplete: "current-password"
 
   %div.margin-top-m
